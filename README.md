@@ -23,7 +23,7 @@ En el perfil HTTP la API escucha en `http://localhost:5186`. Swagger UI está en
 
 ### Cuenta de administrador
 
-El registro público asigna el rol `Cliente`. Para dar de alta una cuenta administrativa, detén la API, configura un correo y una contraseña de al menos 12 caracteres y vuelve a iniciarla después de aplicar las migraciones. La API crea la cuenta la primera vez que encuentra ese correo. Conserva la contraseña existente en reinicios posteriores.
+El registro público asigna el rol `Cliente`. Para dar de alta una cuenta administrativa, detén la API, configura un correo y una contraseña de al menos 3 caracteres y vuelve a iniciarla después de aplicar las migraciones. La API crea la cuenta la primera vez que encuentra ese correo. Conserva la contraseña existente en reinicios posteriores.
 
 ```powershell
 dotnet user-secrets set 'Administrador:Correo' '<correo del administrador>'
