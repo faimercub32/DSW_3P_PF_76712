@@ -31,7 +31,6 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         var producto = modelBuilder.Entity<Producto>();
         producto.Property(x => x.Nombre).HasMaxLength(150);
         producto.Property(x => x.Descripcion).HasMaxLength(1000);
-        producto.Property(x => x.ImagenUrl).HasMaxLength(500);
         producto.Property(x => x.Precio).HasPrecision(18, 2);
         producto.HasOne(x => x.Categoria).WithMany().HasForeignKey(x => x.CategoriaId)
             .OnDelete(DeleteBehavior.Restrict);

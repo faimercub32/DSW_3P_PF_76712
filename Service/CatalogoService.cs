@@ -112,7 +112,6 @@ public class CatalogoService(ICatalogoRepository repository, IUnidadDeTrabajo un
 
         producto.Nombre = datos.Nombre.Trim();
         producto.Descripcion = datos.Descripcion?.Trim();
-        producto.ImagenUrl = datos.ImagenUrl?.Trim();
         producto.Precio = datos.Precio;
         producto.Stock = datos.Stock;
         producto.Categoria = categoria;
@@ -122,5 +121,5 @@ public class CatalogoService(ICatalogoRepository repository, IUnidadDeTrabajo un
     private static CategoriaDto MapearCategoria(Categoria x) => new(x.Id, x.Nombre, x.Descripcion, x.Activa);
 
     private static ProductoDto MapearProducto(Producto x) => new(x.Id, x.CategoriaId, x.Categoria.Nombre,
-        x.Nombre, x.Descripcion, x.ImagenUrl, x.Precio, x.Stock, x.Activo);
+        x.Nombre, x.Descripcion, x.Precio, x.Stock, x.Activo);
 }

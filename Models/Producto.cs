@@ -7,7 +7,6 @@ public class Producto
     public Categoria Categoria { get; set; } = null!;
     public string Nombre { get; set; } = "";
     public string? Descripcion { get; set; }
-    public string? ImagenUrl { get; set; }
     public decimal Precio { get; set; }
     public int Stock { get; set; }
     public bool Activo { get; set; } = true;
