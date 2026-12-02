@@ -34,6 +34,8 @@ builder.Services.AddScoped<IDireccionRepository, DireccionSQLRepository>();
 builder.Services.AddScoped<ICarritoRepository, CarritoSQLRepository>();
 builder.Services.AddScoped<IDireccionService, DireccionService>();
 builder.Services.AddScoped<ICarritoService, CarritoService>();
+builder.Services.AddScoped<IPedidoRepository, PedidoSQLRepository>();
+builder.Services.AddScoped<IPedidoService, PedidoService>();
 builder.Services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
 
 var jwt = ConfiguracionJwt.Leer(builder.Configuration);
@@ -115,9 +117,9 @@ if (admin.Exists())
 {
     var datos = new RegistroDto(admin["Nombre"] ?? "Administrador",
         admin["Correo"] ?? "", admin["Password"] ?? "");
-    var validaciones = new List<ValidationResult>();
-    if (!Validator.TryValidateObject(datos, new ValidationContext(datos), validaciones, validateAllProperties: true)
-        || datos.Password.Length < 12)
+    if (string.IsNullOrWhiteSpace(datos.Nombre) || datos.Nombre.Length > 100
+        || datos.Correo.Length > 254 || !new EmailAddressAttribute().IsValid(datos.Correo)
+        || string.IsNullOrWhiteSpace(datos.Password) || datos.Password.Length is < 12 or > 128)
         throw new InvalidOperationException("Configura un administrador inicial con nombre, correo y una contraseña de 12 a 128 caracteres.");
 
     await using var scope = app.Services.CreateAsyncScope();
