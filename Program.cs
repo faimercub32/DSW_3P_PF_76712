@@ -30,6 +30,10 @@ builder.Services.AddScoped<IUsuarioRepository, UsuarioSQLRepository>();
 builder.Services.AddScoped<ICatalogoRepository, CatalogoSQLRepository>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ICatalogoService, CatalogoService>();
+builder.Services.AddScoped<IDireccionRepository, DireccionSQLRepository>();
+builder.Services.AddScoped<ICarritoRepository, CarritoSQLRepository>();
+builder.Services.AddScoped<IDireccionService, DireccionService>();
+builder.Services.AddScoped<ICarritoService, CarritoService>();
 builder.Services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
 
 var jwt = ConfiguracionJwt.Leer(builder.Configuration);
