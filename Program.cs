@@ -117,13 +117,13 @@ if (admin.Exists())
 {
     var datos = new RegistroDto(admin["Nombre"] ?? "Administrador",
         admin["Correo"] ?? "", admin["Password"] ?? "");
-    const int longitudMinima = 3;
-    const int longitudMaxima = 128;
     if (string.IsNullOrWhiteSpace(datos.Nombre) || datos.Nombre.Length > 100
         || datos.Correo.Length > 254 || !new EmailAddressAttribute().IsValid(datos.Correo)
-        || string.IsNullOrWhiteSpace(datos.Password) || datos.Password.Length is < longitudMinima or > longitudMaxima)
+        || string.IsNullOrWhiteSpace(datos.Password)
+        || datos.Password.Length is < RegistroDto.LongitudMinimaPassword or > RegistroDto.LongitudMaximaPassword)
         throw new InvalidOperationException(
-            $"Configura un administrador inicial con nombre, correo y una contraseña de {longitudMinima} a {longitudMaxima} caracteres.");
+            "Configura un administrador inicial con nombre, correo y una contraseña de " +
+            $"{RegistroDto.LongitudMinimaPassword} a {RegistroDto.LongitudMaximaPassword} caracteres.");
 
     await using var scope = app.Services.CreateAsyncScope();
     await scope.ServiceProvider.GetRequiredService<IAuthService>()
